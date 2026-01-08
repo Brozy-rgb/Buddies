@@ -1,0 +1,712 @@
+html, body {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+   overflow-x: hidden; 
+}
+
+nav {
+    width: 100%;
+    background-color: #00BFFF;
+}
+
+.home nav {
+    position:absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    z-index: 1000;
+}
+
+.logo-home img {
+    width: 8em;
+}
+
+.home .links-item {
+    color: white;
+    padding-right: 2.5em;
+}
+
+.home .hero {
+    min-height: 100vh;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(https://media.cntraveller.com/photos/6641d639e49f860cf03c5098/1:1/w_1561,h_1561,c_limit/solo%20travel.jpeg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;   
+    position: relative;
+}
+
+.home .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.25));
+    z-index: 0;
+}
+
+.home .hero-container {
+    max-width: 70em;
+    width: 100%;
+    gap: 5em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 7em;
+    padding-left: 1em;
+    padding-right: 1em;
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 48em) {
+    .home .hero-container {
+        padding: 6em;
+        gap: 2em;
+        flex-direction: column;
+    }
+}
+
+.navbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1em;
+    width: 100%;
+}
+
+.logo img {
+    width: 6em;
+    max-width: 100%;
+    height: auto;
+}
+
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+    text-align: center;
+    width: 100%;
+}
+
+.links-item {
+    font-size: 1.5em;
+    padding: 0.5em 1em;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    white-space: nowrap;
+}
+
+@media (min-width: 48em) {
+    .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1em 3em;
+    }
+
+    .logo img {
+        width: 8em;
+    }
+
+    .links {
+        flex-direction: row;
+        gap: 1.5em;
+        justify-content: flex-end;
+        padding-right: 2em;
+
+        flex-wrap: nowrap;
+        overflow: hidden;
+    }
+
+    .links-item {
+        font-size: 1.5em;
+        padding: 0.5em 1.5em;
+        flex-shrink: 1;
+    }
+}
+
+@media (max-width: 48em) {
+    .logo-home {
+        margin-right: 2em;
+    }
+
+    .logo-home img {
+        width: 6em;
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+.hero {
+    padding: 3em 1em;
+    display: flex;
+    justify-content: center;
+    background-image: url(https://media.cntraveller.com/photos/6641d639e49f860cf03c5098/1:1/w_1561,h_1561,c_limit/solo%20travel.jpeg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 70em;
+    width: 100%;
+    gap: 5em;
+    padding-top: 5em;
+}
+
+.hero-content {
+    max-width: 31.25em;
+}
+
+.hero-content h1 {
+    font-size: 3em;
+    margin-bottom: 1em;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    margin-top: 5em;
+}
+
+.hero-content p {
+    max-width: 100%;
+    font-size: 1.1em;
+    margin-bottom: 5em;
+    line-height: 1.6;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75em 1.875em;
+    background-color: #fdee00;
+    color: black;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    border-radius: 2em;
+    font-weight: bold;
+    transition: background-color 0.3s ease-in;
+}
+
+.btn:hover {
+    background-color: #efdf00;
+}
+
+.hero-image img, .feature-image img {
+    max-width: 25em;
+    height: 25em;
+    object-fit: cover;
+    border-radius: 1em;
+}
+
+.feature-image {
+    flex: 0 1 45%;
+    min-width: 16.25;
+    padding-top: 5em;
+}
+
+.feature-image img {
+    width: 25em;
+    height: 25em;
+    object-fit: cover;
+    border-radius: 1em;
+}
+
+.feature, .feature.reversed {
+    padding: 3em 1em;
+    display: flex;
+    justify-content: center;
+}
+
+.feature-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 75em;
+    width: 100%;
+    gap: clamp(2em, 6vw, 6em);
+    padding-top: 5em;
+    margin: 0 auto;
+    flex-wrap: nowrap;
+}
+
+.feature.reversed .feature-container {
+    flex-direction: row-reverse;
+}
+
+.feature-content {
+    flex: 1 1 45%;
+    min-width: 17.5em;
+}
+
+.feature-content h2 {
+    font-size: 2.5em;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    margin-bottom: 1em;
+    padding-top: 3em;
+}
+
+.feature-content p {
+    font-size: 1.1em;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6em;
+}
+
+@media (max-width: 48em) {
+    .hero-container, .feature-container, .feature.reversed .feature-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-left: 0;
+        gap: 2em;
+        margin-top: 10em;
+    }
+
+    .hero-image img, .feature-image img {
+        width: 20em;
+        max-width: 20em;
+        height: 20em;
+        border-radius: 1em;
+        object-fit: cover;
+    }
+
+    .hero-content h1, .feature-content h2 {
+        font-size: 2em;
+    }
+
+    .hero-content p {
+        width: 100%;
+        max-width: 20em;
+
+    }
+
+    .hero-content p, .feature-content p {
+        font-size: 1em;
+        padding-left: 0;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 8em;
+    }
+}
+
+@media (min-width: 1300px) {
+    .hero-content h1, .hero-content p, .btn {
+        align-items: flex-start;
+        margin-left: 1.5em;
+    }
+
+    .hero-content p {
+        padding-left: 2.8em;
+    }
+
+    .btn {
+        margin-left: 4.5em;
+    }
+}
+
+.header-faq {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 2em 0 1em;
+    
+}
+
+.header-faq h1 {
+    font-size: 3em;
+    padding-top: 2em;
+    padding-bottom: 1em;
+}
+
+.main-faq {
+    max-width: 50em;
+    margin: 0 auto;
+    padding: 1.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.faq {
+    max-width: 43.75em;
+    width: 90%;
+    font-family: sans-serif;
+    color: white;
+    padding-bottom: 11.2em;
+}
+
+details {
+    margin-bottom: 0.625em;
+    padding: 0.75em;
+    padding-bottom: 1em;
+    border: 0.0625em solid #ddd;
+    border-radius: 0.5em;
+    background: #00BFFF;
+    cursor: pointer;
+}
+
+summary {
+    font-weight: bold;
+    font-size: 1rem;
+    list-style: none;
+    position: relative;
+    padding-left: 1.25em;
+}
+
+summary::before {
+    content: "+";
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+details[open] summary::before {
+    content: "-";
+}
+
+p {
+    margin-top: 0.5em;
+}
+
+.contact-page {
+    padding: 2em 1em;
+    max-width: 40em;
+    margin: 0 auto;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 2em;
+}
+
+.contact-header h1 {
+    font-size: 2em;
+    font-family: Arial, Helvetica, sans-serif;
+    margin-bottom: 0.5em;
+    padding-top: 4em;
+}
+
+.contact-header p {
+    font-size: 1em;
+    font-family: Arial, Helvetica, sans-serif;
+    color: black;
+    padding-bottom: 2em;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    padding-bottom: 8em;
+}
+
+.contact-form .form-group label {
+    display: block;
+    margin-bottom: 0.5em;
+    font-size: 1em;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.contact-form input, .contact-form select, .contact-form textarea {
+    width: 100%;
+    padding: 0.7em 1em;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 0.5em;
+    transition: border-color 0.3s ease-in;
+}
+
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+    outline: none;
+    border-color: #00BFFF;
+}
+
+.btn-submit {
+    padding: 0.8em 2em;
+    font-size: 1.1em;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    color: black;
+    background-color:#fdee00;
+    border: none;
+    border-radius: 0.5em;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in;
+}
+
+.btn-submit:hover {
+    background-color: #efdf00;
+}
+
+.about-h1 {
+    font-size: 1.5em;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    padding-top: 4em;
+    padding-bottom: 2em;
+}
+
+.about-page {
+    max-width: 60em;
+    margin: 0 auto;
+    padding: 2em 1em;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.about-section {
+    margin-bottom: 6em;
+}
+
+.about-section, .about-section-reverse {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7em;
+    margin-bottom: 10em;
+}
+
+.about-section-reverse {
+    flex-direction: row-reverse;
+}
+
+.about-img img {
+    width: 15em;
+    height: auto;
+    display: block;
+}
+
+.about-text h2 {
+    font-size: 2em;
+    margin-bottom: 1em;
+}
+
+.about-text p {
+    font-size: 1em;
+    margin-bottom: 1em;
+    line-height: 1.6;
+}
+
+@media (max-width: 48em) {
+    .about-h1 {
+        font-size: 1.8em;
+        padding-top: 2.5em;
+        padding-bottom: 1.5em;
+    }
+
+    .about-page {
+        padding: 1.5em 1em;
+    }
+
+    .about-section, .about-section-reverse {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 2em;
+        margin-bottom: 6em;
+    }
+
+    .about-img, .about-img-reversed {
+        width: 100%;
+        max-width: 18em;
+        height: 18em;
+        overflow: hidden;
+        margin-bottom: 1em;
+    }
+
+    .about-img img, .about-img-reversed img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 1em;
+    }
+
+    .about-text h2 {
+        font-size: 1.5em;
+        margin-bottom: 0.75em;
+    }
+
+    .about-text p {
+        font-size: 1em;
+        line-height: 1.5em;
+        margin-bottom: 1em;
+    }
+}
+
+.country-section {
+    overflow: hidden;
+}
+
+.country-h2 h2 {
+    text-align: center;
+    margin-bottom: 2em;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 2em;
+    padding-top: 5em;
+}
+
+.carousel-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2em;
+}
+
+.country-img {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 6.2em;
+    padding: 2em 1em;
+    
+    max-width: 65em;
+    margin: 0 auto;
+    scroll-snap-type: x mandatory;
+}
+
+.country-img div {
+    scroll-snap-align: start;
+}
+
+.country-img img {
+    width: 8em;
+    height: 8em;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f6f6f6;
+}
+
+.country-img p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1em;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 0.5em;
+}
+
+.country-img::-webkit-scrollbar {
+    display: none;
+}
+
+@media (max-width: 48em) {
+    .country-img {
+        flex-direction: column;
+        align-items: center;
+        gap: 2em;
+        padding-left: 0;
+    }
+
+    .country-img article {
+        max-width: 90%;
+    }
+}
+
+.safety-h3 {
+    padding-top: 4em;
+    text-align: center;
+}
+
+.safety-h3 h3 {
+    font-size: 2em;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    padding-top: 5em;
+    padding-bottom: 2em;
+}
+
+.safety-features {
+    display: flex;
+    justify-content: space-between;
+    gap: 2em;
+    flex-wrap: wrap;
+    margin-top: 2em;
+}
+
+.safety-features-div {
+    flex: 1 1 20%;
+    min-width: 15em;
+    margin-bottom: 2em;
+    text-align: center;
+}
+
+.safety-features-div h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 650;
+    font-size: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+.safety-features-div p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1em;
+    line-height: 1.6;
+    padding-bottom: 5em;
+}
+
+.footer {
+    background: #00BFFF;
+    padding: 2.5em 1.25em;
+    font-family: Arial, sans-serif;
+    position: relative;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 68.75em;
+    margin: auto;
+    color: white;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 12.5em;
+    margin: 1.25em;
+    color: white;
+}
+
+.footer-section h3 {
+    margin-bottom: 0.9em;
+    color: white;
+}
+
+.store-btn {
+    width: 8.75em;
+    display: block;
+    margin: 0.6em 0;
+}
+
+.apps {
+    text-align: left;
+}
+
+.footer .copyright {
+    color: white;
+    position: absolute;
+    right: 1.5em;
+    bottom: 0.5em;
+    font-size: 0.875em;
+    opacity: 1;
+}
